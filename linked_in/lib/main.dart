@@ -3,12 +3,14 @@ import 'package:provider/provider.dart';
 import 'package:flutter_gemini/flutter_gemini.dart';
 import 'providers/user_provider.dart';
 import 'providers/post_provider.dart';
-import 'screens/login_screen.dart';
+
 import 'main_screen.dart';
 
 void main() {
+  // Ensure Flutter bindings are initialized for Gemini
+  WidgetsFlutterBinding.ensureInitialized();
+
   // Initialize Gemini with your API Key
-  // In a real app, use environment variables or a config file
   Gemini.init(apiKey: 'YOUR_GEMINI_API_KEY_HERE');
 
   runApp(
@@ -28,7 +30,7 @@ class LinkedInApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'LinkedIn Clone',
+      title: 'LinkedIn On',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: Brightness.dark,
@@ -53,14 +55,8 @@ class LinkedInApp extends StatelessWidget {
           thickness: 0.5,
         ),
       ),
-      home: Consumer<UserProvider>(
-        builder: (context, userProvider, _) {
-          if (userProvider.isLoggedIn) {
-            return const MainScreen();
-          }
-          return const LoginScreen();
-        },
-      ),
+      // Logic removed: App now opens directly to MainScreen
+      home: const MainScreen(),
     );
   }
 }
